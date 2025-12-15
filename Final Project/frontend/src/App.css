@@ -1,0 +1,336 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: url('auction.jpeg') no-repeat center center fixed, rgba(213, 216, 220, 0.7); /* Soft Silver with background image */
+  background-size: cover;
+  color: #2E4053; 
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+header {
+  background: #2E4053; 
+  color: #9c8013; 
+  padding: 20px 0;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+#top {
+  margin-bottom: 30px;
+}
+/* NAVIGATION */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background: #BFC9CA; /* Light Gray */
+  padding: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #2E4053; /* Dark Blue-Gray */
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: color 0.3s ease, transform 0.2s;
+  padding: 8px 15px;
+}
+
+.nav-link:hover {
+  color: #9c8013; /* Bright Yellow */
+  transform: scale(1.1);
+}
+
+/* LOGOUT BUTTON */
+button.logout {
+  background: #2E4053; /* Dark Blue-Gray */
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.2s;
+}
+
+button.logout:hover {
+  background: #AAB7B8; /* Medium Gray */
+  transform: scale(1.05);
+}
+
+/* MAIN CONTENT */
+main {
+  width: 100%;
+  max-width: 1400px;  
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 30px;
+  text-align: center;
+}
+
+/* CONTAINERS */
+.form-container {
+  background: rgba(255, 255, 255, 0.3);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 500px;
+}
+
+.dashboard-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+
+input,
+textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 12px 0;
+  border: 1px solid #AAB7B8; /* Medium Gray */
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.4);
+  color: #2E4053; /* Dark Blue-Gray */
+  font-size: 1rem;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.6);
+  border-color: #2E4053; /* Dark Blue-Gray */
+}
+
+/* AUCTION GRID */
+.auction-grid {
+  display: flex;
+  flex-wrap: wrap;          /* ✅ allows wrapping */
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 1rem;
+  justify-content: center;  /* centers cards */
+}
+
+.auction-card {
+  flex: 1 1 280px;          /* 🔥 KEY LINE */
+  max-width: 320px;         /* controls card width on desktop */
+  min-width: 260px;         /* prevents card shrink */
+  
+  position: relative;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+  backdrop-filter: blur(12px);
+}
+
+.auction-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.auction-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #2E4053;
+  margin-bottom: 10px;
+}
+
+.auction-info {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: #2E4053;
+}
+
+.auction-bid {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.auction-status {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* LIVE */
+.auction-status.live {
+  background: linear-gradient(135deg, #F1C40F, #F7DC6F);
+  color: #2E4053;
+}
+
+/* CLOSED */
+.auction-status.closed {
+  background: linear-gradient(135deg, #2E4053, #566573);
+  color: #ffffff;
+}
+
+.auction-card a {
+  display: inline-block;
+  margin-top: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  color: #2E4053;
+  transition: color 0.3s ease;
+}
+
+.auction-card a:hover {
+  color: #F1C40F;
+}
+
+/* TOAST NOTIFICATION */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #2E4053;     /* Dark Blue-Gray */
+  color: #F1C40F;          /* Bright Yellow */
+  padding: 14px 22px;
+  border-radius: 10px;
+  font-weight: bold;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  z-index: 9999;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* BUTTON STYLES */
+button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 200px;
+}
+
+/* PRIMARY BUTTON */
+button.primary {
+  background: #F1C40F; /* Bright Yellow */
+  color: #2E4053; /* Dark Blue-Gray */
+}
+
+button.primary:hover {
+  background: #D5D8DC; /* Soft Silver */
+  transform: scale(1.05);
+}
+
+/* SECONDARY BUTTON */
+button.secondary {
+  background: #2E4053; /* Dark Blue-Gray */
+  color: #F1C40F; /* Bright Yellow */
+}
+
+button.secondary:hover {
+  background: #AAB7B8; /* Medium Gray */
+  transform: scale(1.05);
+}
+
+/* DELETE BUTTON */
+button.delete {
+  background: #2E4053; /* Dark Blue-Gray */
+  color: white;
+}
+
+button.delete:hover {
+  background: #AAB7B8; /* Medium Gray */
+  transform: scale(1.05);
+}
+
+.dashboard-actions {
+  margin-top: 10px;
+  margin-bottom: 25px;   /* controls the gap */
+}
+
+/* FOOTER */
+footer {
+  background: #2E4053; /* Dark Blue-Gray */
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  main {
+    padding: 20px;
+  }
+
+  .form-container {
+    width: 90%;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .auction-card {
+    padding: 18px;
+  }
+
+  .auction-title {
+    font-size: 1.2rem;
+  }
+
+  .auction-bid {
+    font-size: 1.1rem;
+  }
+}
